@@ -82,6 +82,13 @@ const labs = [
     link: '/labs/apm-in-60-minutes',
   },
   {
+    title: 'Resilient Copilot — Memory and Automations',
+    description: 'Keep knowledge with Copilot Memory and keep work running with automations in the Copilot app.',
+    duration: '~20 min',
+    level: 'Beginner',
+    link: '/labs/resilient-copilot-memory-and-automations',
+  },
+  {
     title: 'Build Your MCP Server',
     description: 'Create your first MCP server and learn how to integrate it with various tools and agents.',
     duration: '~1 hour',
