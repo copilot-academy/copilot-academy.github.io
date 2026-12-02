@@ -82,10 +82,10 @@ const labs = [
     link: '/labs/apm-in-60-minutes',
   },
   {
-    title: 'Resilient Copilot — Memory and Automations',
-    description: 'Keep knowledge with Copilot Memory and keep work running with automations in the Copilot app.',
-    duration: '~20 min',
-    level: 'Beginner',
+    title: 'Resilient Copilot — Memory, Automations, and Cloud Sandboxes',
+    description: 'Keep knowledge with Copilot Memory, keep work running with automations, and run sessions in cloud sandboxes.',
+    duration: '~30 min',
+    level: 'Intermediate',
     link: '/labs/resilient-copilot-memory-and-automations',
   },
   {
