@@ -25,7 +25,6 @@ const sidebars = {
         'context-engineering-lab',
         'apm-in-60-minutes',
         'Increasing-velocity-with-copilot',
-        'copilot-memory',
       ],
     },
     {

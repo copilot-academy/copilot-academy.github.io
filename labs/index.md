@@ -24,7 +24,6 @@ Choose from quick exercises and in-depth guided labs. Each lab is self-contained
 | [Customization in 90 Minutes](/labs/customization-in-90-minutes) | ~90 min | Build an SDLC multi-agent framework with skills, agents, orchestration, and model optimization |
 | [Context Engineering — Every Token Counts](/labs/context-engineering-lab) | ~2 hours | Measure, optimize, and engineer AI context windows — cutting token waste and reducing costs |
 | [APM in 60 Minutes](/labs/apm-in-60-minutes) | ~60 min | Package, publish, and consume AI agent primitives with APM — build a plugin repo and a marketplace repo |
-| [Copilot Memory](/labs/copilot-memory) | ~60–90 min | Add repository and user-level memories, then use one to update and test an API feature in your Octocat Supply copy; optional CLI import and Dreaming |
 | [Increasing velocity with Copilot — Memory, Automations, and Cloud Sandboxes](/labs/Increasing-velocity-with-copilot) | ~30 min | Keep knowledge with Copilot Memory, keep work running with automations, and run sessions in cloud sandboxes |
 
 ## Advanced
