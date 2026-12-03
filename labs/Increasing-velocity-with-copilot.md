@@ -1,5 +1,5 @@
 ---
-title: "Lab: Increasing velocity with Copilot — Memory, Automations, and Cloud Sandboxes"
+title: "Lab: Increasing velocity with Copilot"
 description: Build a more resilient Copilot experience in the Copilot app — keep knowledge with Copilot Memory, keep work running with automations, and run sessions in cloud sandboxes.
 sidebar_position: 6
 ---
