@@ -82,6 +82,13 @@ const labs = [
     link: '/labs/apm-in-60-minutes',
   },
   {
+    title: 'Increasing velocity with Copilot — Memory, Automations, and Cloud Sandboxes',
+    description: 'Keep knowledge with Copilot Memory, keep work running with automations, and run sessions in cloud sandboxes.',
+    duration: '~30 min',
+    level: 'Intermediate',
+    link: '/labs/Increasing-velocity-with-copilot',
+  },
+  {
     title: 'Build Your MCP Server',
     description: 'Create your first MCP server and learn how to integrate it with various tools and agents.',
     duration: '~1 hour',
