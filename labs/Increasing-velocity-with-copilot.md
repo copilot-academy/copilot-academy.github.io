@@ -1,10 +1,10 @@
 ---
-title: "Lab: Resilient Copilot — Memory, Automations, and Cloud Sandboxes"
+title: "Lab: Increasing velocity with Copilot — Memory, Automations, and Cloud Sandboxes"
 description: Build a more resilient Copilot experience in the Copilot app — keep knowledge with Copilot Memory, keep work running with automations, and run sessions in cloud sandboxes.
 sidebar_position: 6
 ---
 
-# Lab: Resilient Copilot — Memory, Automations, and Cloud Sandboxes
+# Lab: Increasing velocity with Copilot — Memory, Automations, and Cloud Sandboxes
 
 > **Duration:** \~30 minutes | **Level:** Intermediate | **Prerequisites:** An eligible paid [GitHub Copilot subscription](https://github.com/features/copilot/plans), the [GitHub Copilot app](https://github.com/features/ai/github-app), and write access to your copy of [Octocat Supply](https://github.com/copilot-academy/octocat_supply)
 
@@ -247,7 +247,7 @@ Keep the triage automation's **Only people** trigger setting from Exercise 4: a 
 
 You adapted the agentic workflow into a shared automation, checked the saved configuration, and reviewed its summary issue, or recorded a blocker or pending run.
 
-## Exercise 6 — Hand Off Issue #4 to a Cloud Sandbox (~8 min)
+## Exercise 6 — Hand off an Issue to a Cloud Sandbox (\~8 min)
 
 Automations keep work running without you. A **cloud sandbox** keeps an interactive session running without your machine. GitHub creates an isolated Linux environment, clones your repository, and runs Copilot's commands there. Because the session lives on GitHub, you can start it in the Copilot app, then check on it and steer it from github.com.
 
