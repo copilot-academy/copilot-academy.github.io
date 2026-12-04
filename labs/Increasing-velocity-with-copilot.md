@@ -140,13 +140,13 @@ Open a Copilot app session for your disposable Octocat Supply copy and enter:
 ```text
 Create a shared cloud Copilot Automation named "Issue Triage Assistant" in this repository. It must belong to the repository, not be a personal automation.
 
-Trigger it when an issue is opened. Each run should review the new issue against any repository triage guidance and suggestan issue type, available labels, and severity, with brief reasoning. If guidance, issue types, or labels are missing, say so. Report suggestions only.
+Trigger it when an issue is opened. Each run should review the new issue against any repository triage guidance and suggestan issue type, available labels, and severity, with brief reasoning. Add a label to the issue using the available labels in the repo.
 
-The issue triage will also add a comment to confirm issue readiness for work by checking for acceptance criteria in the issue body.
+This issue triage automation will also add a comment to confirm issue readiness for work by checking for acceptance criteria in the issue body.
 
 Allow the automation to add and remove labels along with make issue comments.
 
-Show me the proposed trigger, tools, ownership, and enabled state, and ask for approval before creating or enabling it. Explain anything you cannot configure. Once saved, confirm its name, repository, Shared type, trigger, tools, and enabled state, and link to it.
+Show me the proposed trigger, tools, ownership, and enabled state, and ask for approval before creating or enabling it. Explain anything you cannot configure. Once saved, confirm its name, repository, trigger, tools, and enabled state, and link to it.
 ```
 
 Review the proposal before approving creation. Do not approve a personal automation as a substitute. Copilot's response alone is not proof that the automation was saved.
