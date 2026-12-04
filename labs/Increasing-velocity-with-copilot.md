@@ -41,13 +41,13 @@ Before starting, use an existing **disposable private or internal copy** of [cop
 
 For Exercises 4 and 5, your copy must also have issues and Copilot cloud agent enabled, and any applicable organization policy must allow cloud automations. For Exercise 6, the **Copilot in the cloud** policy must allow cloud sessions, and you need repository admin access to view its internet access settings. If you don't have access to an eligible copy, review the exercises without creating automations or issues.
 
-## Exercise 1 — Check Memory Settings (~2 min)
+## Exercise 1 — Check Memory Settings
 
 Open your Octocat Supply copy in the GitHub Copilot app and start a session there. Use this copy throughout the lab, not the public source repository. Then check:
 
-1. **Your account:** In GitHub settings, open **Copilot → Features → Copilot Memory** and enable user-level preferences. On Copilot Business or Enterprise, an administrator must allow this.
-2. **Your repository:** In the repository, open **Settings → Copilot → Memory** and confirm repository facts are allowed. An organization or enterprise policy may control this.
-3. **Billing:** If you have Copilot licenses from more than one organization or enterprise, select a default billing entity in your account settings.
+1. **Your account:** In GitHub settings, open https://github.com/settings/copilot/features and scroll down to **Copilot Memory**. Confirm the toggle is set to **User and repository memories allowed**.
+2. **Your repository:** In the repository, open **Settings → Copilot → Memory** and confirm repository facts are allowed.
+3. **Billing:** If you have Copilot licenses from more than one organization or enterprise, select a default billing entity in your account settings. It is set here https://github.com/settings/copilot/features.
 
 :::note Where to manage memories
 The Copilot app can create memories, but it has no screen to view or delete them. Use the repository's **Settings → Copilot → Memory** page for repository facts and [personal Copilot Memory settings](https://github.com/settings/copilot/memory) for user-level preferences. The app's per-project **Memory** setting is separate from both.
@@ -57,11 +57,11 @@ The Copilot app can create memories, but it has no screen to view or delete them
 
 Memory is allowed for your account and your Octocat Supply copy.
 
-## Exercise 2 — Add a Repository Fact (~4 min)
+## Exercise 2 — Add a Repository Fact
 
 ### 2.1 Choose a durable fact
 
-In your app session, look at `api/src/repositories/suppliersRepo.ts`, `api/src/repositories/suppliersRepo.test.ts`, and `api/package.json`. The test sits beside its source, and the API uses Vitest. Verify these details in your copy before saving the fact. Check repository Memory settings first so you don't add a duplicate; avoid temporary task details and sensitive information.
+In your repo, look at `api/src/repositories/suppliersRepo.ts`, `api/src/repositories/suppliersRepo.test.ts`, and `api/package.json`. The test sits beside its source, and the API uses Vitest. Verify these details in your copy before saving the fact.
 
 ### 2.2 Ask Copilot to remember it
 
@@ -82,19 +82,19 @@ If Copilot asks about scope, choose **repository-level**.
 I am adding tests for `api/src/repositories/productsRepo.ts`. Where should the test file go, and what command runs it once? Cite your sources and say whether you used Copilot Memory. Afterwards, run a test following the instructions.
 ```
 
-Check that the proposed test is `productsRepo.test.ts` beside `productsRepo.ts` and that the command runs Vitest once from `api/`. If the fact wasn't stored, check the repository Memory setting, your write access, and any organization policy.
+Check that the result states that tests must live next to their source files and that tests will use Vitest in the `/api` folder. If the fact wasn't stored, check the repository Memory setting, your write access, and any organization policy.
 
 ### ✅ Checkpoint
 
 Your repository settings show the fact you chose, and you tried a related question in a fresh session.
 
-## Exercise 3 — Add a User-Level Preference (~3 min)
+## Exercise 3 — Add a User-Level Preference
 
 ### 3.1 Choose a workflow preference
 
-Now let's add a memory that will cover all your work being done with GitHub Copilot. For example, you might want code-change summaries to list changed files before explaining the changes. Check [personal Copilot Memory settings](https://github.com/settings/copilot/memory) first so you don't add a duplicate.
+Now let's add a memory that will cover all your work being done with GitHub Copilot. For example, you might want code-change summaries to list changed files before explaining the changes. You can also view existing [personal Copilot Memories](https://github.com/settings/copilot/memory).
 
-In a Copilot app session, replace run this prompt:
+In a Copilot app session, run this prompt:
 
 ```text
 Across all my projects, remember this workflow preference: when summarizing code changes, list the changed files before explaining the changes. Save it as a user-level memory, not a repository fact. Confirm whether it was saved. Do not edit repository files or use CLI imports.
@@ -121,46 +121,39 @@ What is my preferred workflow for code-change summaries? Say whether you used Co
 
 Memories are context Copilot retrieves when relevant, not guaranteed rules. Use custom instructions for guidance you want applied consistently. Unused memories expire after 90 days by default, and asking Copilot to "forget" a memory does not delete it — delete it in settings.
 
+### 3.4 Clean up your personal memory
+
+If you created the workflow preference for this exercise and don't want to keep it, open [personal Copilot Memory settings](https://github.com/settings/copilot/memory), find that preference, and delete it. Delete only the preference you added for this exercise; leave any pre-existing personal memories unchanged.
+
 ### ✅ Checkpoint
 
 You verified a user-level preference and can explain how it differs from the repository fact.
 
-## Exercise 4 — Triage New Issues with an Automation (~5 min)
+## Exercise 4 — Triage New Issues with an Automation
 
 Memory keeps knowledge between sessions. **Automations** run a saved task on a schedule or in response to a repository event. You'll prompt Copilot to create a **shared cloud automation** owned by the repository, then check its configuration in the app. It will review new issues and suggest a type, labels, and severity without changing the issue.
-
-:::important Before you create it
-Use a private or internal repository that meets the prerequisites above. Shared automations belong to the repository, use Copilot's identity for GitHub actions, and charge AI credits to the repository owner. GitHub Actions minutes are also billed to the repository owner. In an organization-owned repository, the organization must allow cloud-agent usage billed to the organization. Everyone with read access can see the automation and its runs. Don't include secrets. If you can't use shared cloud automations, read through the steps and skip creation.
-:::
 
 ### 4.1 Ask Copilot to create the automation
 
 Open a Copilot app session for your disposable Octocat Supply copy and enter:
 
 ```text
-Create a shared cloud Copilot Automation named "Issue Triage Assistant" in
-this repository. It must belong to the repository, not be a personal automation.
+Create a shared cloud Copilot Automation named "Issue Triage Assistant" in this repository. It must belong to the repository, not be a personal automation.
 
-Trigger it when an issue is opened by a person with write access. Each run
-should review the new issue against any repository triage guidance and suggest
-an issue type, available labels, and severity, with brief reasoning. If guidance,
-issue types, or labels are missing, say so. Report suggestions only.
+Trigger it when an issue is opened. Each run should review the new issue against any repository triage guidance and suggestan issue type, available labels, and severity, with brief reasoning. If guidance, issue types, or labels are missing, say so. Report suggestions only.
 
-Grant only the tools needed to read the issue and repository guidance. Do not
-grant tools that change issues or repository files, or external MCP tools.
-Do not edit files or issues during setup, and do not run the automation.
+The issue triage will also add a comment to confirm issue readiness for work by checking for acceptance criteria in the issue body.
 
-Show me the proposed trigger, tools, ownership, and enabled state, and ask for
-approval before creating or enabling it. Explain anything you cannot configure.
-Once saved, confirm its name, repository, Shared type, trigger, tools, and
-enabled state, and link to it.
+Allow the automation to add and remove labels along with make issue comments.
+
+Show me the proposed trigger, tools, ownership, and enabled state, and ask for approval before creating or enabling it. Explain anything you cannot configure. Once saved, confirm its name, repository, Shared type, trigger, tools, and enabled state, and link to it.
 ```
 
 Review the proposal before approving creation. Do not approve a personal automation as a substitute. Copilot's response alone is not proof that the automation was saved.
 
 ### 4.2 Check the saved automation in the app
 
-Open **Automations** in the app and select `Issue Triage Assistant`. Confirm:
+Open **Automations** and at the top select **Shared** in the app and select `Issue Triage Assistant`. In the top right corner click **Edit** and confirm:
 
 - **Repository and type:** Your disposable repository and **Shared**, not Personal.
 - **Trigger:** **Issue opened**, with **Only people** and **Require write access to trigger**.
@@ -199,7 +192,9 @@ If anything differs, correct it before enabling or testing. If you cannot config
 
 The new issue should trigger the automation; a run can take a minute to start. This is a sample issue for the exercise, not a claim that you reproduced the problem.
 
-Open **Automations**, select the run, and inspect its output and log. Compare the suggested type, labels, and severity with the issue and repository guidance. Confirm that the issue was not changed. If the run is pending or fails, inspect its status, error, and tool access rather than treating it as a completed triage.
+Open **Automations** in the GitHub Copilot app and selecting Shared at the top of the page or return to your GitHub.com octocat_supply repo page and selecting the Agents tab and selecting Automations -> Shared. Select the run and inspect its output and log. Compare the suggested type, labels, and severity with the issue and repository guidance. Confirm that the issue was not changed. If the run is pending or fails, inspect its status, error, and tool access rather than treating it as a completed triage.
+
+After the run completes, return to the issue to confirm that the proper label and comment were added.
 
 The prompt asks for suggestions only; the selected tools limit what it can do. Reopening an issue does not fire the issue-opened trigger. Review the output before applying any suggestions yourself.
 
@@ -207,7 +202,7 @@ The prompt asks for suggestions only; the selected tools limit what it can do. R
 
 You prompted Copilot to create a shared issue-triage automation, checked its saved configuration in the app, and reviewed a test run, or identified which prerequisite blocked you.
 
-## Exercise 5 — Turn an Agentic Workflow into an Automation (\~5 min)
+## Exercise 5 — Turn an Agentic Workflow into an Automation
 
 Octocat Supply includes a [Daily Repo Activity Summary agentic workflow](https://github.com/copilot-academy/octocat_supply/blob/main/.github/workflows/daily-repo-activity-summary.md). It runs daily and creates one issue summarizing repository activity from the last 24 hours, even when there is no activity. You'll reuse its instructions in a shared cloud automation instead of rewriting the task.
 
@@ -225,7 +220,7 @@ Preserve the daily cadence and reporting requirements for both evaluating issues
 Explain which fields cannot be moved over to an automation.
 ```
 
-The workflow's `permissions` and `safe-outputs` settings do not automatically become automation controls. Review the proposed tools separately: unlike the read-only triage exercise, this automation needs permission to create issues. A prompt asking for one issue is not the same as the workflow's enforced output limit.
+The workflow's `permissions` and `safe-outputs` settings do not automatically become automation controls. Review the proposed tools separately: this automation needs permission to create issues. A prompt asking for one issue is not the same as the workflow's enforced output limit.
 
 ### 5.2 Check the conversion in the app
 
@@ -247,7 +242,7 @@ Keep the triage automation's **Only people** trigger setting from Exercise 4: a 
 
 You adapted the agentic workflow into a shared automation, checked the saved configuration, and reviewed its summary issue, or recorded a blocker or pending run.
 
-## Exercise 6 — Hand off an Issue to a Cloud Sandbox (\~8 min)
+## Exercise 6 — Hand off an Issue to a Cloud Sandbox
 
 Automations keep work running without you. A **cloud sandbox** keeps an interactive session running without your machine. GitHub creates an isolated Linux environment, clones your repository, and runs Copilot's commands there. Because the session lives on GitHub, you can start it in the Copilot app, then check on it and steer it from github.com.
 
@@ -261,9 +256,9 @@ In your Octocat Supply copy, open **Settings → Copilot → Internet access** a
 
 Don't disable the firewall or add broad rules to make setup work.
 
-### 6.2 Start a Cloud session for issue #4
+### 6.2 Start a Cloud session for an issue
 
-Open issue **#4 Improve test coverage for API** in your copy. It lists route files in `api/src/routes/` that have no tests. This is a good task to hand off: it takes a while, and you can check the result by running the tests.
+Open issue **Improve test coverage for API** in your copy of the octocat_supply repo. It lists route files in `api/src/routes/` that have no tests. This is a good task to hand off: it takes a while, and you can check the result by running the tests.
 
 In the Copilot app, start a new session for your copy. Below the prompt box, open **Environment** (it shows **This computer** by default) and select **Cloud**. You can't change the environment after the session starts.
 
@@ -272,8 +267,8 @@ In the Copilot app, start a new session for your copy. Below the prompt box, ope
 Then enter:
 
 ```text
-Implement issue #4, starting with tests for the delivery route.
-Follow the issue and existing instructions. Add tests only. Don't change application code or dependencies and don't open a pull request.
+Implement issue to mprove test coverage for the APIs, starting with tests for the delivery route.
+Follow the issue and existing instructions. Add tests only. Don't change application code or dependencies and open a pull request.
 ```
 
 Wait until the session reports the starting coverage. If a required host is blocked, add a narrow rule to the repository's custom allowlist, then **start a new session**. Running sessions don't pick up allowlist changes.
@@ -295,9 +290,9 @@ Back in the Copilot app, open the same session. Confirm that it shows your follo
 
 ### ✅ Checkpoint
 
-You handed issue #4 to a cloud session, checked on it and steered it from github.com, and saw the same session in the Copilot app, or recorded which prerequisite blocked you.
+You handed issue to a cloud session, checked on it and steered it from github.com, and saw the same session in the Copilot app, or recorded which prerequisite blocked you.
 
-## Finish — Review and Clean Up (~2 min)
+## Finish — Review and Clean Up
 
 Confirm that you:
 
