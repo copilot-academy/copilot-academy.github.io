@@ -157,7 +157,7 @@ Open **Automations** and at the top select **Shared** in the app and select `Iss
 
 - **Repository and type:** Your disposable repository and **Shared**, not Personal.
 - **Trigger:** **Issue opened**, with **Only people** and **Require write access to trigger**.
-- **Tools and prompt:** Read access only, suggestions rather than issue updates, and no external MCP tools.
+- **Tools and prompt:** Add label, add issue comment, suggestions rather than issue updates, and no external MCP tools.
 - **Run controls:** The enabled state matches what you approved. Review the available **AI credit limits** before enabling it.
 
 If anything differs, correct it before enabling or testing. If you cannot configure shared ownership or read-only tools, stop and record the blocker.
