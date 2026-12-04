@@ -19,6 +19,7 @@ Choose from quick exercises and in-depth guided labs. Each lab is self-contained
 
 | Lab | Duration | Description |
 |-----|----------|-------------|
+| [Building Copilot App Canvases for Badger/Home](/labs/building-canvases-for-badger-home) | ~75-90 min | Build a shared-state badge-app lab board and pair it with the existing Badge Simulator canvas |
 | [MCP: Atlassian Jira and Confluence](/labs/mcp-atlassian) | ~30 min | Use MCP to integrate with Jira and Confluence |
 | [Agentic Workflows Repo Analyzer](/labs/agentic-workflows-repo-analyzer) | ~45 min | Create a GitHub Agentic Workflow for weekly repository health reports |
 | [Customization in 90 Minutes](/labs/customization-in-90-minutes) | ~90 min | Build an SDLC multi-agent framework with skills, agents, orchestration, and model optimization |

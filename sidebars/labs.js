@@ -19,6 +19,7 @@ const sidebars = {
       type: 'category',
       label: 'Intermediate',
       items: [
+        'building-canvases-for-badger-home',
         'mcp-atlassian',
         'agentic-workflows-repo-analyzer',
         'customization-in-90-minutes',
