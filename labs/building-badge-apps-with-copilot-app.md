@@ -5,7 +5,7 @@ description: Build, test, and polish MicroPython apps for the GitHub Universe 20
 
 # Lab: Building Badge Apps with GitHub Copilot App
 
-> **Duration:** ~75-90 minutes | **Level:** Intermediate | **Prerequisites:** Git, access to GitHub Copilot, and the [GitHub Copilot app](https://github.com/features/copilot) installed and signed in. A Universe 2026 badge and USB-C cable are optional.
+> **Duration:** ~75-90 minutes | **Level:** Intermediate | **Prerequisites:** Git, the [GitHub CLI](https://cli.github.com/) signed in to your account, access to GitHub Copilot, and the [GitHub Copilot app](https://github.com/features/copilot) installed and signed in. A Universe 2026 badge and USB-C cable are optional.
 
 ## Objective
 
@@ -64,7 +64,18 @@ Pick one idea for this lab, or invent your own. Ideas marked ⭐ work well in th
 
 ## Exercise 1 - Set Up and Explore (~10 minutes)
 
-1. Fork [badger/home](https://github.com/badger/home), clone your fork, and add it to the Copilot app. See the [onboarding guide](/onboarding) if you need help with app setup.
+1. Make a personal copy of [badger/home](https://github.com/badger/home) in your own GitHub account. Don't commit to or open pull requests against `badger/home`; your lab work stays in your repository.
+
+   ```bash
+   gh repo clone badger/home my-badge-apps
+   cd my-badge-apps
+   git remote rename origin upstream
+   gh repo create my-badge-apps --private --source . --remote origin --push
+   ```
+
+   This creates `my-badge-apps` under your account and makes it the default push target. The `upstream` remote is only for pulling future updates from Badger/Home.
+
+   Add the `my-badge-apps` folder to the Copilot app. See the [onboarding guide](/onboarding) if you need help with app setup.
 2. Start a local **Interactive** session in a new worktree.
 3. Ask Copilot to orient you:
 
@@ -211,9 +222,16 @@ On the badge, test the hardware-only features from Exercise 4, then try the app 
 
 1. Review the worktree diff. Changes should be limited to `badge/apps/<your_app>/`.
 2. Make sure `badge/secrets.py` is still empty and that no saved state, credentials, or recordings are staged.
-3. Commit to your fork. If you'd like to contribute upstream, read the repository's [CONTRIBUTING.md](https://github.com/badger/home/blob/main/CONTRIBUTING.md) first.
+3. Commit and push to your personal repository. Confirm the target first. `git remote -v` should show `origin` pointing to your account, not `badger/home`.
 
-**Checkpoint:** Your app is committed, contains no secrets, and is ready to demo.
+   ```bash
+   git remote -v
+   git push -u origin HEAD
+   ```
+
+4. Share your repository link or your simulator GIF to show off the app. Don't open pull requests against `badger/home` as part of this lab.
+
+**Checkpoint:** Your app is pushed to your personal repository, contains no secrets, and is ready to demo.
 
 ## Stretch Challenges
 
@@ -228,7 +246,7 @@ On the badge, test the hardware-only features from Exercise 4, then try the app 
 - You traced and fixed an error from the simulator output.
 - Your app uses at least one badge capability, with a simulator-friendly fallback.
 - You captured a screenshot or GIF and documented the app in its README.
-- No secrets or runtime state are committed.
+- Your work is in your personal repository, with no secrets or runtime state committed.
 
 ## Resources
 
