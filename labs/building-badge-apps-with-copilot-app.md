@@ -5,7 +5,7 @@ description: Build, test, and polish MicroPython apps for the GitHub Universe 20
 
 # Lab: Building Badge Apps with GitHub Copilot App
 
-> **Duration:** ~75-90 minutes | **Level:** Intermediate | **Prerequisites:** Git, the [GitHub CLI](https://cli.github.com/) signed in to your account, Python 3.10+, access to GitHub Copilot, and the [GitHub Copilot app](https://github.com/features/copilot) installed and signed in. A Universe 2026 badge, a data-capable USB-C cable, and `mpremote` are optional.
+> **Duration:** ~75-90 minutes | **Level:** Intermediate | **Prerequisites:** Git, the [GitHub CLI](https://cli.github.com/) signed in to your account, access to GitHub Copilot, and the [GitHub Copilot app](https://github.com/features/copilot) installed and signed in. A Universe 2026 badge and a data-capable USB-C cable are optional.
 
 ## Objective
 
@@ -29,7 +29,9 @@ Along the way, you'll learn to **invoke a repository skill on purpose** and conf
 
 ## Meet the HYB26 Skill
 
-A **skill** is a folder of instructions, reference docs, and scripts that Copilot loads when a task matches it. Badger/Home includes [`hyb26-skill`](https://github.com/badger/home/tree/main/.github/skills/hyb26-skill) in `.github/skills/`. Copilot discovers it automatically in any checkout of the repository, so there is nothing to install.
+A **skill** is a folder of instructions, reference docs, and scripts that Copilot loads when a task matches it. Badger/Home includes [`hyb26-skill`](https://github.com/badger/home/tree/main/.github/skills/hyb26-skill) in `.github/skills/`. Copilot discovers it automatically in any checkout of the repository, so you don't need to install the skill separately.
+
+The skill requires Python 3.10+ and, for hardware deployment, `mpremote`. The prompts below ask Copilot to check and install missing dependencies automatically, using an isolated virtual environment for Python packages. Approve any required installation prompts; if setup fails, Copilot should report the blocker before continuing.
 
 When Copilot uses the skill, it:
 
@@ -118,10 +120,16 @@ Pick one idea for this lab, or invent your own. Ideas marked ⭐ work well in th
    **🧩 Skill call**
 
    ```text
-   Use hyb26-skill. Explain what the skill does, which scripts it bundles, and
-   its simulator-first workflow. Then use badge/AGENTS.md to list the reference
-   apps I should read for input, motion, case lights, saved state, and the badge
-   link. Do not use badge25 as a reference. Do not edit files yet.
+   Use hyb26-skill. Check for Python 3.10+ and automatically install it using
+   the platform's tools if needed. Install any missing Python dependencies in
+   an isolated virtual environment that is not committed. Verify them and use
+   that environment's Python and PATH for the skill's scripts. Only install
+   mpremote if I deploy to hardware. Stop and report any setup failure.
+
+   Explain what the skill does, which scripts it bundles, and its simulator-first
+   workflow. Then use badge/AGENTS.md to list the reference apps I should read
+   for input, motion, case lights, saved state, and the badge link. Do not use
+   badge25 as a reference. Do not edit app files yet.
    ```
 
    Check the session timeline for the skill being loaded. If Copilot answers without loading it, see [How to call the skill](#how-to-call-the-skill).
@@ -141,9 +149,12 @@ Choose an idea from the table. The examples below use **Reaction Duel**; adapt t
 **🧩 Skill call**
 
 ```text
-Use hyb26-skill to build a new app called reaction_duel. Scaffold it with
-the skill's scaffold_app.py, open it in the Badge Simulator right away, and
-then implement it.
+Use hyb26-skill to build a new app called reaction_duel. Automatically check
+and install any missing dependencies, using an isolated virtual environment
+for Python packages and running the skill's scripts in that environment.
+Verify the setup and stop if it fails. Scaffold the app with the skill's
+scaffold_app.py, open it in the Badge Simulator right away, and then implement
+it.
 
 Gameplay: show "Get ready...", wait a random 1-4 seconds, then show "GO!".
 Measure how many milliseconds pass before Select is pressed. Pressing early
@@ -269,19 +280,24 @@ Check the app in the upside-down orientation as well. Ask Copilot to rotate the 
 
 ### Optional: run it on a real badge
 
-If you have a Universe 2026 badge, install `mpremote` (`python3 -m pip install mpremote`), connect the badge with a data-capable USB-C cable, and close any other serial tools. Only one process can use the badge's port at a time.
+If you have a Universe 2026 badge, connect it with a data-capable USB-C cable and close any other serial tools. Only one process can use the badge's port at a time.
 
-Click **Deploy** in the Badge Simulator canvas, or ask directly:
+Ask Copilot to prepare any missing dependencies and deploy:
 
 **🧩 Skill call**
 
 ```text
-Use hyb26-skill to deploy reaction_duel to my connected badge. Show me the
-deploy_app.py dry run first and wait for my approval before using --write.
-Check that the menu shows custom icons, and tell me which checks ran.
+Use hyb26-skill to deploy reaction_duel to my connected badge. Check for Python
+3.10+ and mpremote, and automatically install any missing dependencies. Use
+an isolated virtual environment for Python packages and run the skill's tools
+with that environment's Python and PATH. Verify the setup and stop with details
+if it fails.
+
+Show me the deploy_app.py dry run first and wait for my approval before using
+--write. Check that the menu shows custom icons, and tell me which checks ran.
 ```
 
-The skill uses `badge_serial.py` to put the badge into USB Disk Mode, then previews the copy with `deploy_app.py`. It writes only after you approve, then ejects the badge so it restarts. Review the dry-run output before you approve. `secrets.py` is never copied.
+Once dependencies are ready, you can also use **Deploy** in the Badge Simulator for later deployments. The skill uses `badge_serial.py` to put the badge into USB Disk Mode, then previews the copy with `deploy_app.py`. It writes only after you approve, then ejects the badge so it restarts. Review the dry-run output before you approve. `secrets.py` is never copied.
 
 On the badge, test the hardware-only features from Exercise 4, then try the app in both orientations.
 
