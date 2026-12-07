@@ -5,13 +5,13 @@ description: Build, test, and polish MicroPython apps for the GitHub Universe 20
 
 # Lab: Building Badge Apps with GitHub Copilot App
 
-> **Duration:** ~75-90 minutes | **Level:** Intermediate | **Prerequisites:** Git, the [GitHub CLI](https://cli.github.com/) signed in to your account, access to GitHub Copilot, and the [GitHub Copilot app](https://github.com/features/copilot) installed and signed in. A Universe 2026 badge and USB-C cable are optional.
+> **Duration:** ~75-90 minutes | **Level:** Intermediate | **Prerequisites:** Git, the [GitHub CLI](https://cli.github.com/) signed in to your account, Python 3.10+, access to GitHub Copilot, and the [GitHub Copilot app](https://github.com/features/copilot) installed and signed in. A Universe 2026 badge, a data-capable USB-C cable, and `mpremote` are optional.
 
 ## Objective
 
 Use the GitHub Copilot app to build your own app for the GitHub Universe 2026 badge from [badger/home](https://github.com/badger/home). The badge is a hackable MicroPython device with a color display, capacitive controls, a motion sensor, case lights, an ambient light sensor, and a wireless link to nearby badges.
 
-You will describe an idea, let Copilot write a 2026-compatible app, run it in the **Badge Simulator** canvas that ships with the repository, and then iterate until it is fun, polished, and ready to share. If you have a badge, you can finish by deploying to real hardware.
+You will describe an idea and let Copilot write a 2026-compatible app with the **HYB26 skill** that ships with the repository. Then you'll run it in the repository's **Badge Simulator** canvas, and iterate until it is fun, polished, and ready to share. If you have a badge, you can finish by deploying to real hardware.
 
 :::note Before you start
 Badger/Home evolves quickly. Treat the repository's `README.md`, `.github/copilot-instructions.md`, and `badge/AGENTS.md` as the source of truth if anything in this lab differs.
@@ -24,6 +24,42 @@ Badger/Home evolves quickly. Treat the repository's `README.md`, `.github/copilo
 - Saved state that survives restarting the app.
 - Evidence from the simulator: a screenshot or GIF, plus a clean `check_app` run.
 - *(Optional)* The same app running on a physical badge.
+
+Along the way, you'll learn to **invoke a repository skill on purpose** and confirm Copilot actually used it.
+
+## Meet the HYB26 Skill
+
+A **skill** is a folder of instructions, reference docs, and scripts that Copilot loads when a task matches it. Badger/Home includes [`hyb26-skill`](https://github.com/badger/home/tree/main/.github/skills/hyb26-skill) in `.github/skills/`. Copilot discovers it automatically in any checkout of the repository, so there is nothing to install.
+
+When Copilot uses the skill, it:
+
+- Follows the 2026 firmware API and the app contract: `__init__.py`, `icon.png`, and a README that passes the repository's check.
+- Opens the **Badge Simulator** canvas before it implements or changes an app, then tests there first.
+- Reports which checks actually ran and never calls an app hardware-verified from simulator results alone.
+
+It also runs these bundled scripts:
+
+| Script | What it does |
+|--------|--------------|
+| `scaffold_app.py` | Creates a starter app with an icon and README |
+| `validate_app.py` | Runs static checks on syntax, imports, lifecycle, assets, icon, and README |
+| `badge_serial.py` | Finds the badge, shows its info, and switches it into USB Disk Mode |
+| `deploy_app.py` | Copies one app to the badge. It previews by default and writes only with `--write` |
+| `patch_menu_icons.py` | Lets the stock badge menu show your app's icon. It previews by default |
+
+### How to call the skill
+
+Copilot *may* pick up the skill on its own when you mention the badge, but you'll get more consistent results by naming it in your prompt:
+
+```text
+Use hyb26-skill to ...
+```
+
+If `hyb26-skill` appears when you type `/` in the prompt box, you can also choose it there. This lab marks every prompt that should call the skill with **🧩 Skill call**.
+
+:::tip Confirm the skill was called
+After you send a skill prompt, look in the session timeline for the skill being loaded, before any files are edited. You should also see Copilot run scripts from `.github/skills/hyb26-skill/scripts/`. If neither happens, Copilot is working from general knowledge. Stop it and resend the prompt with `Use hyb26-skill` at the start.
+:::
 
 ## Badge Capabilities at a Glance
 
@@ -77,15 +113,18 @@ Pick one idea for this lab, or invent your own. Ideas marked ⭐ work well in th
 
    Add the `my-badge-apps` folder to the Copilot app. See the [onboarding guide](/onboarding) if you need help with app setup.
 2. Start a local **Interactive** session in a new worktree.
-3. Ask Copilot to orient you:
+3. Confirm the skill is available, then ask it to orient you.
 
-```text
-Read this repository's instructions and badge/AGENTS.md. Summarize how a
-Universe 2026 app is structured, which globals the runtime provides, and how
-to test an app in the Badge Simulator canvas. List the reference apps I should
-read for input, motion, case lights, saved state, and the badge link.
-Do not use badge25 as a reference. Do not edit files yet.
-```
+   **🧩 Skill call**
+
+   ```text
+   Use hyb26-skill. Explain what the skill does, which scripts it bundles, and
+   its simulator-first workflow. Then use badge/AGENTS.md to list the reference
+   apps I should read for input, motion, case lights, saved state, and the badge
+   link. Do not use badge25 as a reference. Do not edit files yet.
+   ```
+
+   Check the session timeline for the skill being loaded. If Copilot answers without loading it, see [How to call the skill](#how-to-call-the-skill).
 
 4. Ask Copilot to open the Badge Simulator for `hydrate`. Click the badge controls, or ask Copilot to press Up and Select and capture a screenshot.
 
@@ -93,16 +132,18 @@ Do not use badge25 as a reference. Do not edit files yet.
 A hidden simulator panel pauses the app. On first open, the canvas downloads a runtime of about 6 MB. Review any approval prompt before you allow it.
 :::
 
-**Checkpoint:** The simulator is running a real app, and you know where the reference apps are.
+**Checkpoint:** You've seen the skill load, the simulator is running a real app, and you know where the reference apps are.
 
 ## Exercise 2 - Scaffold Your App (~15 minutes)
 
 Choose an idea from the table. The examples below use **Reaction Duel**; adapt them to your idea.
 
+**🧩 Skill call**
+
 ```text
-Create a new Universe 2026 badge app at badge/apps/reaction_duel following
-badge/AGENTS.md. Include __init__.py, a 24x24 (or larger square) icon.png,
-and a README.md whose first paragraph is one short sentence describing the app.
+Use hyb26-skill to build a new app called reaction_duel. Scaffold it with
+the skill's scaffold_app.py, open it in the Badge Simulator right away, and
+then implement it.
 
 Gameplay: show "Get ready...", wait a random 1-4 seconds, then show "GO!".
 Measure how many milliseconds pass before Select is pressed. Pressing early
@@ -110,9 +151,17 @@ counts as a false start. Show the result and press Select to play again.
 
 Use the 2026 API only: set APP_DIR and chdir as documented, use run(update),
 badge.pressed(BUTTON_SELECT), badge.ticks, and screen.width/height instead of
-fixed sizes. Load assets once, not every frame. Then open the Badge Simulator
-for reaction_duel.
+fixed sizes. Load assets once, not every frame.
 ```
+
+Watch the skill's workflow in the timeline. You should see these steps in order:
+
+1. `scaffold_app.py` creates `badge/apps/reaction_duel/` with `__init__.py`, `icon.png`, and `README.md`.
+2. The Badge Simulator canvas opens for `reaction_duel` *before* the gameplay is written.
+3. Copilot edits `__init__.py`, and the simulator reloads.
+4. Copilot finishes by saying whether the app is running in the simulator.
+
+If the simulator didn't open before implementation, the skill's workflow was skipped. Ask: `Follow hyb26-skill's simulator-first workflow for reaction_duel.`
 
 Review the generated `__init__.py` before you continue. Confirm that it:
 
@@ -139,22 +188,28 @@ Use get_output to find the last error and its badge/apps file and line.
 Explain the cause and fix it. Then confirm the simulator is running again.
 ```
 
-Finally, run the pre-flight check:
+Finally, run both pre-flight checks.
+
+**🧩 Skill call**
 
 ```text
-Run check_app for reaction_duel and fix any issues it reports.
+Use hyb26-skill to validate reaction_duel: run validate_app.py with
+--target emulator, then run the simulator's check_app. Fix any issues and
+report which checks ran and which still need hardware.
 ```
 
-**Checkpoint:** You've watched an error get traced to a file and line, then fixed. `check_app` passes.
+`validate_app.py` runs static checks on your files, and `check_app` runs in the simulator. The skill's report should list both separately.
+
+**Checkpoint:** You've watched an error get traced to a file and line, then fixed. `validate_app.py` and `check_app` both pass.
 
 ## Exercise 4 - Add a Badge Capability (~20 minutes)
 
-Make your app feel like it belongs on a badge. Choose **one** of these upgrades.
+Make your app feel like it belongs on a badge. Choose **one** of these upgrades. Start each prompt with `Use hyb26-skill to` so Copilot reads the skill's capability and hardware references before it writes code.
 
 ### Option A - Save a high score ⭐
 
 ```text
-Save the best reaction time with badgeware State under a unique key. Load it
+Use hyb26-skill to save the best reaction time with badgeware State under a unique key. Load it
 at startup, show it on screen, and only save when a new record is set.
 ```
 
@@ -163,7 +218,7 @@ Test it by restarting the app in the simulator and checking that the best time i
 ### Option B - Celebrate with the case lights
 
 ```text
-When the player beats their best time, flash the four case lights for half a
+Use hyb26-skill. When the player beats their best time, flash the four case lights for half a
 second using badge.caselights, timed with badge.ticks. Turn the lights off
 when the effect ends and when the app exits.
 ```
@@ -171,7 +226,7 @@ when the effect ends and when the app exits.
 ### Option C - Shake to start
 
 ```text
-Let the player start a new round by shaking the badge, detected with
+Use hyb26-skill to let the player start a new round by shaking the badge, detected with
 badge.imu(), following the pattern in mona_paint or merge_conflict. Keep
 Select as a fallback so the app is still playable in the simulator.
 ```
@@ -179,7 +234,7 @@ Select as a fallback so the app is still playable in the simulator.
 ### Option D - Challenge a nearby badge
 
 ```text
-Study how pong and contacts use badgeware link for pairing and messages.
+Use hyb26-skill. Study how pong and contacts use badgeware link for pairing and messages.
 Propose a minimal two-badge Reaction Duel in which both badges see "GO!"
 together and compare times. Explain the design before you write code.
 ```
@@ -214,7 +269,19 @@ Check the app in the upside-down orientation as well. Ask Copilot to rotate the 
 
 ### Optional: run it on a real badge
 
-If you have a Universe 2026 badge, connect it over USB and click **Deploy** in the Badge Simulator canvas. Copilot follows the repository's USB guide to install the app and reboot the badge. Close other serial tools first, because only one process can use the badge's port.
+If you have a Universe 2026 badge, install `mpremote` (`python3 -m pip install mpremote`), connect the badge with a data-capable USB-C cable, and close any other serial tools. Only one process can use the badge's port at a time.
+
+Click **Deploy** in the Badge Simulator canvas, or ask directly:
+
+**🧩 Skill call**
+
+```text
+Use hyb26-skill to deploy reaction_duel to my connected badge. Show me the
+deploy_app.py dry run first and wait for my approval before using --write.
+Check that the menu shows custom icons, and tell me which checks ran.
+```
+
+The skill uses `badge_serial.py` to put the badge into USB Disk Mode, then previews the copy with `deploy_app.py`. It writes only after you approve, then ejects the badge so it restarts. Review the dry-run output before you approve. `secrets.py` is never copied.
 
 On the badge, test the hardware-only features from Exercise 4, then try the app in both orientations.
 
@@ -242,7 +309,8 @@ On the badge, test the hardware-only features from Exercise 4, then try the app 
 
 ## Completion Checklist
 
-- Your app follows the 2026 structure and passes `check_app`.
+- You invoked `hyb26-skill` explicitly and confirmed it loaded in the session timeline.
+- Your app follows the 2026 structure and passes `validate_app.py` and `check_app`.
 - You traced and fixed an error from the simulator output.
 - Your app uses at least one badge capability, with a simulator-friendly fallback.
 - You captured a screenshot or GIF and documented the app in its README.
@@ -251,6 +319,7 @@ On the badge, test the hardware-only features from Exercise 4, then try the app 
 ## Resources
 
 - [Badger/Home repository](https://github.com/badger/home)
+- [HYB26 skill](https://github.com/badger/home/tree/main/.github/skills/hyb26-skill)
 - [Badge app guide (`badge/AGENTS.md`)](https://github.com/badger/home/blob/main/badge/AGENTS.md)
 - [Badge Simulator canvas](https://github.com/badger/home/tree/main/.github/extensions/badge-simulator)
 - [USB serial and installation guide](https://github.com/badger/home/blob/main/hardware/USB_SERIAL.md)
