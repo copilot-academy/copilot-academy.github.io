@@ -40,7 +40,8 @@ Every exercise builds on the same starting point: rough, unstructured notes from
 Product: Pulse Analytics
 Project manager: Maya Patel
 Executive sponsor: Elena Rodriguez (VP, Product)
-Target launch: October 15
+Target launch: T+0 (dates below are relative to T+0, the production launch date;
+negative numbers are days before launch, positive numbers are days after)
 
 Launch goal:
 - Release Pulse Analytics to all Business and Enterprise customers
@@ -62,12 +63,12 @@ Current status by team:
 - Finance approved pricing, but the billing-system configuration is not validated
 
 Readiness milestones:
-- Release candidate available: September 25
-- Internal dogfood complete: September 30
-- Sales and support training: October 3-7
-- Go/no-go review: October 10
-- Production launch: October 15
-- Executive launch review: October 22
+- Release candidate available: T-20
+- Internal dogfood complete: T-15
+- Sales and support training: T-12 to T-8
+- Go/no-go review: T-5
+- Production launch: T+0
+- Executive launch review: T+7
 
 Known risks and open questions:
 - Can the severity 1 loading defect be fixed and retested before go/no-go?
@@ -79,7 +80,7 @@ Known risks and open questions:
 
 Notes from the readiness meeting:
 - Elena wants a simple red/yellow/green view, not a 20-page status deck
-- Engineering believes October 15 is achievable if scope does not change
+- Engineering believes T+0 is achievable if scope does not change
 - Marketing needs a firm screenshot date by Friday
 - Sales leadership wants confirmation that demo accounts will be ready for training
 - The team has not agreed on the exact go/no-go criteria
@@ -180,7 +181,7 @@ Your first session produced a `launch-readiness-brief.md` file, and you've locat
 Open **Chats** and start a new chat with this self-contained prompt:
 
 ```text
-Pulse Analytics targets an October 15 launch. A severity 1 defect is still open,
+Pulse Analytics targets a T+0 launch. A severity 1 defect is still open,
 legal language is awaiting approval, billing validation has no owner, and
 support documentation is incomplete. What's the single biggest threat to a
 successful launch? Talk it through with me without creating files.
