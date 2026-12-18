@@ -19,6 +19,7 @@ Choose from quick exercises and in-depth guided labs. Each lab is self-contained
 
 | Lab | Duration | Description |
 |-----|----------|-------------|
+| [Building Badge Apps with GitHub Copilot App](/labs/building-badge-apps-with-copilot-app) | ~75-90 min | Build, test, and polish a fun MicroPython app for the Universe 2026 badge using the Badge Simulator |
 | [MCP: Atlassian Jira and Confluence](/labs/mcp-atlassian) | ~30 min | Use MCP to integrate with Jira and Confluence |
 | [Agentic Workflows Repo Analyzer](/labs/agentic-workflows-repo-analyzer) | ~45 min | Create a GitHub Agentic Workflow for weekly repository health reports |
 | [Customization in 90 Minutes](/labs/customization-in-90-minutes) | ~90 min | Build an SDLC multi-agent framework with skills, agents, orchestration, and model optimization |
